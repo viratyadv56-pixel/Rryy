@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A Zevrn menswear garment or accessory available in the catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["suits", "streetwear", "accessories"] },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "fabricAndCare": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "images": { "type": "array", "description": "Up to 6 image paths or URLs" },
+        "frontImage": { "type": "string", "maxLength": 150000 },
+        "backImage": { "type": "string", "maxLength": 150000 },
+        "rackImage": { "type": "string", "maxLength": 200000 },
+        "colorImages": { "type": "object" },
+        "sizes": { "type": "array", "description": "Up to 10 size strings" },
+        "unavailableSizes": { "type": "array", "description": "Up to 10 unavailable size strings" },
+        "colors": { "type": "array", "description": "Up to 6 color strings" },
+        "stock": { "type": "number" },
+        "trending": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "rackOrder": { "type": "number" },
+        "completeTheLookIds": { "type": "array", "description": "Up to 4 companion product IDs" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "viewerSeed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "category", "price", "discountPercent", "description", "images", "sizes", "colors", "stock", "trending", "featured", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer product review without PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "verifiedPurchase": { "type": "boolean" },
+        "orderRef": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "authorName", "rating", "comment", "verifiedPurchase", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order with Cash on Delivery shipping details (PII).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]{10,15}$" },
+        "phoneHash": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[0-9]{6}$" },
+        "items": { "type": "array", "description": "Up to 25 ordered items" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "paymentMethod": { "type": "string", "enum": ["COD"] },
+        "codStatus": { "type": "string", "enum": ["pending", "collected", "refunded"] },
+        "codConfirmationMethod": { "type": "string", "enum": ["whatsapp", "call", "none"] },
+        "codConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "packed", "shipped", "delivered", "cancelled", "returned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "customerName", "phone", "phoneHash", "address", "city", "pincode", "items", "subtotal", "discount", "shippingFee", "total", "paymentMethod", "codStatus", "codConfirmationMethod", "codConfirmed", "status", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII order tracking projection readable by exact orderId.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerInitials": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "packed", "shipped", "delivered", "cancelled", "returned"] },
+        "codStatus": { "type": "string", "enum": ["pending", "collected", "refunded"] },
+        "codConfirmed": { "type": "boolean" },
+        "itemCount": { "type": "number" },
+        "total": { "type": "number" },
+        "itemsSummary": { "type": "array", "description": "Up to 25 item summary strings" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "customerInitials", "city", "status", "codStatus", "codConfirmed", "itemCount", "total", "itemsSummary", "createdAt", "updatedAt"]
+    },
+    "PhoneTracking": {
+      "title": "PhoneTracking",
+      "description": "Hashed phone-to-orderId index for non-PII tracking lookup.",
+      "type": "object",
+      "properties": {
+        "phoneHash": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "orderIds": { "type": "array", "description": "Up to 25 orderId strings" },
+        "lastOrderId": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phoneHash", "orderIds", "lastOrderId", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "usageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrder", "active", "usageCount", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global storefront banners, homepage section visibility, drop countdown, and shipping threshold.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "heroTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "heroSubtitle": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "saleBannerTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "saleEndsAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "freeShippingThreshold": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "showHangingRack": { "type": "boolean" },
+        "showNewArrivals": { "type": "boolean" },
+        "showBestSellers": { "type": "boolean" },
+        "showFeaturedEditorial": { "type": "boolean" },
+        "showBrandStory": { "type": "boolean" },
+        "showNewsletter": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementText", "heroTitle", "heroSubtitle", "saleBannerTitle", "saleEndsAtIso", "freeShippingThreshold", "shippingFee", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email record.",
+      "type": "object",
+      "properties": {
+        "emailHash": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emailHash", "email", "createdAt"]
+    },
+    "CustomerNote": {
+      "title": "CustomerNote",
+      "description": "Admin-only VIP buyer tags and CRM notes keyed by phoneHash.",
+      "type": "object",
+      "properties": {
+        "phoneHash": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "tags": { "type": "array", "description": "Up to 10 tag strings" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phoneHash", "tags", "notes", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Zevrn administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable Zevrn product catalog managed by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Publicly readable product reviews."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer COD orders containing PII, readable and manageable only by admins."
+    },
+    "/orderTracking/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup projection keyed by exact orderId."
+    },
+    "/phoneTrackings/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneTracking" },
+      "description": "Hashed phone number index mapping to non-PII orderIds."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount codes managed by admins and validated by exact code."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storefront hero, offer banner, homepage section toggles, and sale countdown configuration."
+    },
+    "/subscribers/{emailHash}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription emails, writable on signup and readable only by admins."
+    },
+    "/customerNotes/{phoneHash}": {
+      "schema": { "$ref": "#/entities/CustomerNote" },
+      "description": "Admin-only VIP customer tags and notes."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin user allowlist documents."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Zevrn — Luxury Menswear & Streetwear",
+  "description": "Mobile-first luxury menswear and architectural streetwear store featuring tailored suits, heavyweight capsules, and Cash on Delivery across India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

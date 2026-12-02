@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --forest: #172820;
+    --beige: #E8E0D1;
+    --sage: #A5AA91;
+    --ivory: #F8F6F0;
+    --charcoal: #252A26;
+    --gold: #B49A75;
+    --stone: #D7D1C4;
+    --white: #FFFFFF;
+    --muted: #747C6D;
+
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .dark {
+    --ivory: #0E1813;
+    --white: #15231C;
+    --beige: #1D2E25;
+    --charcoal: #F8F6F0;
+    --stone: #2D4035;
+    --muted: #A5AA91;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--ivory);
+    color: var(--charcoal);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Design System Utility Classes */
+.zevrn-btn-primary {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zevrn-btn-primary:hover:not(:disabled) {
+  background-color: #1F362B;
+}
+
+.zevrn-btn-secondary {
+  background-color: transparent;
+  color: var(--forest);
+  border: 1px solid var(--forest);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zevrn-btn-secondary:hover:not(:disabled) {
+  background-color: var(--forest);
+  color: #FFFFFF;
+}
+
+.zevrn-input {
+  background-color: #FFFFFF;
+  border: 1px solid var(--stone);
+  color: var(--charcoal);
+  transition: border-color 150ms ease;
+}
+
+.zevrn-input:focus {
+  border-color: var(--forest);
+  outline: none;
+}
+
+@keyframes zevrnPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zevrn-page-enter {
+  animation: zevrnPageEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zevrnFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: zevrnFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zevrnMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.zevrn-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zevrnMarquee var(--marquee-duration, 26s) linear infinite;
+}
+
+.animate-zevrn-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: zevrnMarquee 36s linear infinite;
+}
+
+.animate-zevrn-marquee-normal {
+  display: flex;
+  width: max-content;
+  animation: zevrnMarquee 22s linear infinite;
+}
+
+.animate-zevrn-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: zevrnMarquee 12s linear infinite;
+}
+
+.zevrn-marquee-wrap:hover .zevrn-marquee-track,
+.zevrn-marquee-wrap:hover .animate-zevrn-marquee-slow,
+.zevrn-marquee-wrap:hover .animate-zevrn-marquee-normal,
+.zevrn-marquee-wrap:hover .animate-zevrn-marquee-fast {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
